@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>myCareerMap | Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #64748b);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #e0e0e0;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 1000px;
+      margin: 60px auto;
+    }
+
+    .card {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-8px);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: #e2e8f0;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 15px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+  <style>
+    #todo-fab { position: fixed; top: 12px; right: 12px; background: #2563eb; color: #fff; padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; font-family: "Poppins", sans-serif; font-size: 14px; }
+    #todo-fab:hover { background: #1d4ed8; }
+    #todo-fab a { color: #fff; text-decoration: none; }
+  </style>
+  <div id="todo-fab"><a href="todolist.html">To-Do</a></div>
+  <header>
+    <h1>Welcome to myCareerMap 🌐</h1>
+    <p>Find your career path and explore resources!</p>
+  </header>
+
+  <div class="container">
+    <a href="about.html">
+      <div class="card">
+        <h2>About</h2>
+        <p>Learn more about CareerMap and our mission.</p>
+      </div>
+    </a>
+
+    <a href="roadmaps.html">
+      <div class="card">
+        <h2>Career Roadmaps</h2>
+        <p>Explore step-by-step guides for every career.</p>
+      </div>
+    </a>
+
+
+    <a href="resources.html">
+      <div class="card">
+        <h2>Resources</h2>
+        <p>Access free courses, tools, and materials.</p>
+      </div>
+    </a>
+
+    <a href="todolist.html">
+      <div class="card">
+        <h2>To-Do List</h2>
+        <p>Track your tasks and study goals.</p>
+      </div>
+    </a>
+
+    </a>
+  </div>
+
+  <footer>
+    © 2025 myCareerMap | Designed by TEJAS KANCHARLA 
+  
+  </footer>
+  <script src="jss/todo-fab.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,224 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: #F3F4F6; /* Soft gray background */
+  color: #1E293B; /* Dark text */
+}
+
+
+header {
+  background: linear-gradient(90deg, #1565c0, #1e88e5); /* blue gradient */
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+header h1 {
+  font-size: 2.5em;
+  letter-spacing: 1px;
+}
+header p {
+  font-size: 1.2em;
+  margin-top: 10px;
+  color: #e3eaf0;
+}
+
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2563EB; /* Blue navbar */
+  color: white;
+  padding: 15px 40px;
+
+  .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+}
+
+/* Buttons */
+nav button,
+.view-btn,
+.cta button {
+  background-color: #3B82F6; /* Lighter blue */
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav button:hover,
+.view-btn:hover,
+.cta button:hover {
+  background-color: #2563EB; /* Deep blue hover */
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  color: white;
+  padding: 100px 20px;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 60px 20px;
+}
+
+.feature-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 30px;
+  width: 250px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.feature-card h3 {
+  color: #2563EB;
+}
+
+/* CTA Section */
+.cta {
+  background: #2563EB;
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+  /* Navigation bar styles */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1565c0; /* blue bar */
+    padding: 15px 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links li a {
+    color: #e3eaf0; /* light grey */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .nav-links li a:hover {
+    color: #fff;
+  }
+
+
+
+/* Roadmap container grid */
+.roadmap-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  padding: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Roadmap card design */
+.roadmap-card {
+  background: #ffffff;           /* white card */
+  color: #1E293B;                /* dark text color */
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(15,23,42,0.04);
+}
+
+.roadmap-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  background: #fbfdff;
+}
+
+.roadmap-card h2 {
+  color: #2563EB; /* primary blue */
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+
+.roadmap-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.roadmap-card li {
+  margin-bottom: 8px;
+  line-height: 1.45;
+  font-size: 0.98rem;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.roadmap-card {
+  animation: fadeInUp 0.7s ease both;
+}
+
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #3B82F6;
+  color: white;
+  font-weight: 500;
+}
+footer {
+  background: linear-gradient(90deg, #1565c0, #1e88e5);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+}
+

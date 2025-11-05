@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List | myCareerMap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e3a8a, #64748b);
+      color: #111827;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .topbar a {
+      color: #e2e8f0;
+      text-decoration: none;
+    }
+
+    .todo-container {
+      max-width: 540px;
+      margin: 30px auto 40px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .todo-item:last-child {
+      border-bottom: none;
+    }
+
+    .todo-item > div:first-child {
+      flex: 1;
+      margin-right: 15px;
+    }
+
+    .todo-item small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.85rem;
+    }
+
+    .todo-actions button {
+      margin-left: 5px;
+    }
+
+    .edit-input {
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <a href="./index.html">← Back to myCareerMap Home</a>
+  </div>
+
+  <div class="todo-container">
+    <h3 class="text-center mb-4">To-Do List</h3>
+    <div class="row g-2 mb-2">
+      <div class="col-12 col-md-4">
+        <input id="name-input" type="text" class="form-control" placeholder="Your name" />
+      </div>
+      <div class="col-12 col-md-4">
+        <input id="mobile-input" type="tel" class="form-control" placeholder="Mobile number" />
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="input-group">
+          <input id="todo-input" type="text" class="form-control" placeholder="Enter a task" />
+          <button class="btn btn-primary" onclick="addTodo()">Add</button>
+        </div>
+      </div>
+    </div>
+    <small class="text-muted">Name and mobile are required to add a task.</small>
+    <ul id="todo-list" class="list-unstyled mt-3"></ul>
+  </div>
+
+  <script>
+    let todos = [];
+    let editingIndex = -1;
+
+    // Helper function to escape HTML to prevent XSS
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    async function loadTodos() {
+      try {
+        const response = await fetch('/api/todos');
+        todos = await response.json();
+        renderTodos();
+      } catch (error) {
+        console.error('Error loading todos:', error);
+        alert('Failed to load todos');
+      }
+    }
+
+    function renderTodos() {
+      const list = document.getElementById('todo-list');
+      list.innerHTML = '';
+      todos.forEach((todo, index) => {
+        const li = document.createElement('li');
+        li.className = 'todo-item';
+        if (editingIndex === index) {
+          // Escape quotes for safe HTML attribute
+          const textValue = (todo.text || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+          li.innerHTML = `
+            <input class="form-control edit-input" type="text" value="${textValue}" id="edit-input-${index}" />
+            <div class="todo-actions">
+              <button class="btn btn-success btn-sm" onclick="saveTodo('${todo._id}', ${index})">Save</button>
+              <button class="btn btn-secondary btn-sm" onclick="cancelEdit()">Cancel</button>
+            </div>
+          `;
+        } else {
+          const name = todo.name || 'N/A';
+          const mobile = todo.mobile || 'N/A';
+          const text = todo.text || '';
+          li.innerHTML = `
+            <div>
+              <strong class="${todo.completed ? 'text-decoration-line-through text-muted' : ''}">${escapeHtml(text)}</strong><br/>
+              <small class="text-muted"><strong>Name:</strong> ${escapeHtml(name)} • <strong>Mobile:</strong> ${escapeHtml(mobile)}</small>
+            </div>
+            <div class="todo-actions">
+              <button class="btn btn-sm ${todo.completed ? 'btn-outline-success' : 'btn-success'}" onclick="toggleComplete('${todo._id}', ${index})">
+                ${todo.completed ? 'Undo' : 'Complete'}
+              </button>
+              <button class="btn btn-sm btn-warning" onclick="editTodo(${index})">Edit</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteTodo('${todo._id}', ${index})">Delete</button>
+            </div>
+          `;
+        }
+        list.appendChild(li);
+      });
+    }
+
+    async function addTodo() {
+      const input = document.getElementById('todo-input');
+      const nameInput = document.getElementById('name-input');
+      const mobileInput = document.getElementById('mobile-input');
+      const text = input.value.trim();
+      const name = nameInput.value.trim();
+      const mobile = mobileInput.value.trim();
+      if (!name || !mobile || !text) {
+        alert('Please enter name, mobile number, and a task');
+        return;
+      }
+      try {
+        const response = await fetch('/api/todos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, mobile, text })
+        });
+        if (response.ok) {
+          const newTodo = await response.json();
+          todos.unshift(newTodo);
+          input.value = '';
+          nameInput.value = '';
+          mobileInput.value = '';
+          renderTodos();
+        } else {
+          const error = await response.json();
+          alert('Failed to add todo: ' + error.error);
+        }
+      } catch (error) {
+        console.error('Error adding todo:', error);
+        alert('Failed to add todo');
+      }
+    }
+
+    async function deleteTodo(id, index) {
+      if (!confirm('Are you sure you want to delete this todo?')) return;
+      try {
+        const response = await fetch(`/api/todos/${id}`, { method: 'DELETE' });
+        if (response.ok) {
+          todos.splice(index, 1);
+          renderTodos();
+        } else {
+          const error = await response.json();
+          alert('Failed to delete todo: ' + error.error);
+        }
+      } catch (error) {
+        console.error('Error deleting todo:', error);
+        alert('Failed to delete todo');
+      }
+    }
+
+    function editTodo(index) {
+      editingIndex = index;
+      renderTodos();
+      setTimeout(() => {
+        const editInput = document.getElementById(`edit-input-${index}`);
+        if (editInput) {
+          editInput.focus();
+          editInput.select();
+        }
+      }, 100);
+    }
+
+    async function saveTodo(id, index) {
+      const input = document.getElementById(`edit-input-${index}`);
+      const text = input.value.trim();
+      if (!text) {
+        alert('Please enter a task');
+        return;
+      }
+      try {
+        const response = await fetch(`/api/todos/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
+        if (response.ok) {
+          const updatedTodo = await response.json();
+          todos[index] = updatedTodo;
+          editingIndex = -1;
+          renderTodos();
+        } else {
+          const error = await response.json();
+          alert('Failed to update todo: ' + error.error);
+        }
+      } catch (error) {
+        console.error('Error updating todo:', error);
+        alert('Failed to update todo');
+      }
+    }
+
+    async function toggleComplete(id, index) {
+      try {
+        const response = await fetch(`/api/todos/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ completed: !todos[index].completed })
+        });
+        if (response.ok) {
+          const updatedTodo = await response.json();
+          todos[index] = updatedTodo;
+          renderTodos();
+        } else {
+          const error = await response.json();
+          alert('Failed to update todo: ' + error.error);
+        }
+      } catch (error) {
+        console.error('Error updating todo:', error);
+        alert('Failed to update todo');
+      }
+    }
+
+    function cancelEdit() {
+      editingIndex = -1;
+      renderTodos();
+    }
+
+    document.getElementById('todo-input').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') addTodo();
+    });
+
+    document.addEventListener('DOMContentLoaded', loadTodos);
+  </script>
+</body>
+
+</html>
+
