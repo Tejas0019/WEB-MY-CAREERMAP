@@ -2,9 +2,11 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const path = require('path');
+require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const MONGO_URI = process.env.MONGO_URL || process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/todo-app';
 
 // Middleware
 app.use(cors());
@@ -22,13 +24,15 @@ app.use('/api/todos', (req, res, next) => {
 const staticRoot = path.join(__dirname, '..');
 
 // MongoDB connection
-mongoose
-  .connect(process.env.MONGO_URL || 'mongodb://localhost:27017/todo-app', {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
-  .then(() => console.log('MongoDB connected'))
-  .catch((err) => console.log('MongoDB connection error:', err));
+async function connectToMongo() {
+  try {
+    await mongoose.connect(MONGO_URI);
+    console.log('MongoDB connected');
+  } catch (err) {
+    console.error('MongoDB connection error:', err.message);
+    process.exit(1);
+  }
+}
 
 // Todo Schema
 const todoSchema = new mongoose.Schema({
@@ -156,8 +160,14 @@ app.delete('/api/todos/:id', async (req, res) => {
 // Serve static files AFTER all API routes (so API routes take precedence)
 app.use(express.static(staticRoot));
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+async function startServer() {
+  await connectToMongo();
+
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}
+
+startServer();
 
 
